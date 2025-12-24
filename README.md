@@ -1,6 +1,6 @@
 # AUTONOMOUS-JUDGMENT-AGENT
 
-This repository contains an autonomous judgment-only agent designed for Level-3 evaluation.
+This repository contains an autonomous judgment-only agent.
 The agent processes high-impact orders under ambiguous intent, limited authority, and irreversible risk, and is explicitly capable of choosing inaction.
 
 # How to Run
