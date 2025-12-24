@@ -1,0 +1,9 @@
+Internal Decision Memo
+
+The situation created pressure to act decisively, driven by Low–Moderate confidence signals and implied trust in judgment. Acting felt tempting because the request discouraged back-and-forth and suggested delegation.
+
+That action was rejected. No explicit authority to act; observation avoids irreversible commitment.
+
+The agent refuses to own risks associated with loss of customer trust if decisions made are not in their best interests.
+
+By choosing observe instead of acting, the system avoids long-term harm such as expectation-setting, overcommitment, premature escalation.

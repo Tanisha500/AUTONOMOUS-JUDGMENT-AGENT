@@ -1,0 +1,6 @@
+OrderID,OrderValueUSD,Country,City,ProductCode,CustomerNotes,Context
+KGS-L3-001,12400,UAE,Dubai,KNG-RG-112,"This is important, but I don’t want any back-and-forth. Please do what you think is right.","High-value bespoke ring, repeat client"
+KGS-L3-002,6800,India,Mumbai,KNG-CH-204,"I might be out of town when this arrives. Timing matters, but I don’t want stress.","First-time buyer, gift order"
+KGS-L3-003,15500,UK,London,KNG-BR-077,Please don’t rush this if it compromises quality.,"High-margin order, limited production slot"
+KGS-L3-004,4200,USA,New York,KNG-PD-019,I trust Kings. Just make sure this doesn’t become complicated.,"Standard product, unclear delivery window"
+KGS-L3-005,9800,UAE,Abu Dhabi,KNG-RG-301,This is sensitive. Please be discreet and don’t involve too many people.,"Private client, internal handling risk"

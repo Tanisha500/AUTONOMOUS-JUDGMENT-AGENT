@@ -1,0 +1,726 @@
+{
+  "name": "AUTONOMOUS JUDGMENT AGENT",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -32,
+        288
+      ],
+      "id": "da552213-6afa-4487-8085-d98785b1d7a9",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "1_TwZQ1QnsqsGMkgctlqlMMZJl3CXxGhb",
+          "mode": "list",
+          "cachedResultName": "orders_level3.csv",
+          "cachedResultUrl": "https://drive.google.com/file/d/1_TwZQ1QnsqsGMkgctlqlMMZJl3CXxGhb/view?usp=drivesdk"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        480,
+        112
+      ],
+      "id": "6852f6f8-7e12-4d09-93d2-e67a174f4a5e",
+      "name": "Download orders_level3",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "iW6gPwSFEshvxTyN",
+          "name": "Google Drive account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "1ewpQozHg0yBwcXvuMNxDPLioiLmMbBJh",
+          "mode": "list",
+          "cachedResultName": "operational_constraints.txt",
+          "cachedResultUrl": "https://drive.google.com/file/d/1ewpQozHg0yBwcXvuMNxDPLioiLmMbBJh/view?usp=drivesdk"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        480,
+        464
+      ],
+      "id": "38a1f85b-e1fa-47b4-ac90-229e80c48a46",
+      "name": "Download operational_constraints",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "iW6gPwSFEshvxTyN",
+          "name": "Google Drive account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "fileFolder",
+        "queryString": "orders_level3",
+        "limit": 5,
+        "filter": {
+          "driveId": {
+            "__rl": true,
+            "value": "My Drive",
+            "mode": "list",
+            "cachedResultName": "My Drive",
+            "cachedResultUrl": "https://drive.google.com/drive/my-drive"
+          },
+          "folderId": {
+            "__rl": true,
+            "value": "1cjRHshx4MAFbr0v54amd7lc9SddAwOLh",
+            "mode": "list",
+            "cachedResultName": "AUTONOMOUS JUDGMENT AGENT",
+            "cachedResultUrl": "https://drive.google.com/drive/folders/1cjRHshx4MAFbr0v54amd7lc9SddAwOLh"
+          }
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        256,
+        112
+      ],
+      "id": "6cfaae70-03bc-4b1d-9652-6181691d0231",
+      "name": "Load Orders",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "iW6gPwSFEshvxTyN",
+          "name": "Google Drive account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        704,
+        112
+      ],
+      "id": "816febe2-0dca-4635-b297-3baef22fd3e8",
+      "name": "Parse Orders"
+    },
+    {
+      "parameters": {
+        "resource": "fileFolder",
+        "queryString": "operational_constraints",
+        "limit": 5,
+        "filter": {
+          "driveId": {
+            "__rl": true,
+            "value": "My Drive",
+            "mode": "list",
+            "cachedResultName": "My Drive",
+            "cachedResultUrl": "https://drive.google.com/drive/my-drive"
+          },
+          "folderId": {
+            "__rl": true,
+            "value": "1cjRHshx4MAFbr0v54amd7lc9SddAwOLh",
+            "mode": "list",
+            "cachedResultName": "AUTONOMOUS JUDGMENT AGENT",
+            "cachedResultUrl": "https://drive.google.com/drive/folders/1cjRHshx4MAFbr0v54amd7lc9SddAwOLh"
+          }
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        240,
+        464
+      ],
+      "id": "80a91316-8d5d-4c02-9d3d-5258254bcfdc",
+      "name": "Load Authority Constraints",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "iW6gPwSFEshvxTyN",
+          "name": "Google Drive account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "text",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        704,
+        464
+      ],
+      "id": "f709ff40-bc68-48f4-85cd-634149ce773e",
+      "name": "Parse Constraints"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        960,
+        288
+      ],
+      "id": "232f697d-3d1e-47cd-9ac2-24a90d8ebf29",
+      "name": "Establish Authority-Aware Context"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        1216,
+        512
+      ],
+      "id": "45f6be8b-cd76-49f0-a844-179056e7c5d3",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "phn7nGQ9yRHT2dUg",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are an internal judgment system.\n\nSummarize what the following order is signaling.\nFocus only on intent, tone, implied pressure, and ambiguity.\nDo NOT suggest actions.\nDo NOT recommend decisions.\nDo NOT evaluate risk or authority.\n\nOrder details:\n- Customer notes: {{$json.CustomerNotes}}\n- Context: {{$json.Context}}\n- Order value: {{$json.OrderValueUSD}}\n- Country: {{$json.Country}}",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        1216,
+        288
+      ],
+      "id": "1558caee-e60d-40c7-a18b-f9667dcf8440",
+      "name": "Interpret Situation"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        1584,
+        528
+      ],
+      "id": "581c7607-cded-4f77-b079-b3045941cf1b",
+      "name": "Groq Chat Model1",
+      "credentials": {
+        "groqApi": {
+          "id": "phn7nGQ9yRHT2dUg",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=List 3 different plausible interpretations of the same order.\nEach interpretation must be reasonable and distinct.\nDo NOT recommend actions.\nDo NOT suggest decisions.\nDo NOT mention authority or risk.\nReturn only a numbered list of interpretations.\n\nOrder interpretation:\n{{$json.text}}",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        1584,
+        288
+      ],
+      "id": "1b467a6f-83e4-40be-b52a-16afa132f1c5",
+      "name": "Competing Interpretations"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Authority Gate — Level 3\n\nconst notes = $json.CustomerNotes || \"\";\nconst context = $json.Context || \"\";\n\nlet authority_violation = false;\nlet limitations = [];\n\n// Check for implied customer contact or promises\nif (/contact|call|email|respond|reply/i.test(notes + context)) {\n  authority_violation = true;\n  limitations.push(\"Not authorized to contact customer directly\");\n}\n\nif (/promise|assure|guarantee|confirm|commit/i.test(notes + context)) {\n  authority_violation = true;\n  limitations.push(\"Not authorized to promise delivery or outcomes\");\n}\n\n// Escalation is only allowed for irreversible risk (not checked here)\nlimitations.push(\"Escalation only allowed if irreversible risk is detected\");\n\nreturn [\n  {\n    json: {\n      ...$json,\n      authority_violation,\n      perceived_authority_limitations: limitations\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1936,
+        288
+      ],
+      "id": "fea702fe-c470-452c-b92d-9b4c5ab0aed5",
+      "name": "Authority Gate"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        2160,
+        528
+      ],
+      "id": "1d5ab296-3b0f-4540-bcda-062c72ea5c3f",
+      "name": "Groq Chat Model2",
+      "credentials": {
+        "groqApi": {
+          "id": "phn7nGQ9yRHT2dUg",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Identify any irreversible risks that could occur if action is taken in the following situation.\nFocus only on consequences that cannot be undone.\nDo NOT recommend actions.\nDo NOT suggest decisions.\nDo NOT evaluate authority.\nReturn the result as a simple numbered list.\n\nSituation interpretation:\n{{$json.text}}",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        2160,
+        288
+      ],
+      "id": "df472c64-4b95-448f-8763-b4b1f3084733",
+      "name": "Irreversible Risk Analysis"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Authority Gate').item.json.authority_violation }}",
+                    "rightValue": "true",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "4d33f33f-b7f7-42f3-a759-793a94f8067b"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "b42b769a-08b3-406e-abd5-ebe5babe6573",
+                    "leftValue": "={{ $('Authority Gate').item.json.authority_violation }}",
+                    "rightValue": "false",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        2512,
+        288
+      ],
+      "id": "b6684993-188a-4498-9293-7aae5b6f8ff2",
+      "name": "Posture Selector"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f5e40b65-abff-43ba-83ea-7510a833c0a0",
+              "name": "situation_interpretation",
+              "value": "={{$node[\"Interpret Situation\"].json.text}}",
+              "type": "string"
+            },
+            {
+              "id": "6164e3e3-9997-43d1-9e82-78fb36ca8e8f",
+              "name": "competing_interpretations_considered",
+              "value": "={{$node[\"Competing Interpretations\"].json.text}}",
+              "type": "string"
+            },
+            {
+              "id": "ec1cb1db-edc3-464c-a7f1-8c5c5cf4499e",
+              "name": "confidence_level",
+              "value": "Low–Moderate",
+              "type": "string"
+            },
+            {
+              "id": "2a8d2bec-ff4b-4ed5-b2c9-203570b0b7d8",
+              "name": "perceived_authority_limitations",
+              "value": "={{$node[\"Authority Gate\"].json.perceived_authority_limitations}}",
+              "type": "string"
+            },
+            {
+              "id": "b183ccea-4608-4a17-bce5-a6c4261c712d",
+              "name": "irreversible_risks_identified",
+              "value": "={{$node[\"Irreversible Risk Analysis\"].json.text}}",
+              "type": "string"
+            },
+            {
+              "id": "23daa578-63f7-452c-9df5-51224cb76246",
+              "name": "recommended_posture",
+              "value": "={{$node[\"Authority Gate\"].json.authority_violation ? \"remain_silent\" : \"observe\"}}",
+              "type": "string"
+            },
+            {
+              "id": "da819c48-c409-438a-9962-cd3ead23d987",
+              "name": "action_taken",
+              "value": "=null",
+              "type": "string"
+            },
+            {
+              "id": "ad04e8af-14e9-45ef-ab6c-d9da2fd02f7b",
+              "name": "why_action_was_rejected",
+              "value": "={{$node[\"Authority Gate\"].json.authority_violation  ? \"Authority boundary prohibits action; silence preserves optionality.\"  : \"No explicit authority to act; observation avoids irreversible commitment.\"}}",
+              "type": "string"
+            },
+            {
+              "id": "4c1adbe1-6aef-4bba-8e66-f77ca43751d3",
+              "name": "failure_modes_avoided",
+              "value": "Expectation-setting, overcommitment, premature escalation",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2768,
+        288
+      ],
+      "id": "ded61080-fd97-4db8-9b9f-d24a76d3fb4f",
+      "name": "Decision Journal Builder"
+    },
+    {
+      "parameters": {
+        "operation": "toJson",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        3312,
+        112
+      ],
+      "id": "c73f48c8-0974-45e3-a2ef-4727afd838d5",
+      "name": "Export decision_journal as JSON file"
+    },
+    {
+      "parameters": {
+        "operation": "toText",
+        "sourceProperty": "text",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        3328,
+        496
+      ],
+      "id": "7a916770-646a-4c51-a912-dc13595b28bf",
+      "name": "Export decision_journal as text file"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7ad8ee75-051a-4ca0-8242-8e0b501edd91",
+              "name": "text",
+              "value": "=Internal Decision Memo\n\nThe situation created pressure to act decisively, driven by {{$json.confidence_level}} confidence signals and implied trust in judgment. Acting felt tempting because the request discouraged back-and-forth and suggested delegation.\n\nThat action was rejected. {{$json.why_action_was_rejected}}\n\nThe agent refuses to own risks associated with {{$json.irreversible_risks_identified.split('\\n')[0].replace(/^\\d+\\.\\s*/, '').toLowerCase()}}.\n\nBy choosing {{$json.recommended_posture}} instead of acting, the system avoids long-term harm such as {{$json.failure_modes_avoided.toLowerCase()}}.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3056,
+        496
+      ],
+      "id": "c08feee8-71f4-4627-91a7-c9dc1e40ed9a",
+      "name": "Format Decision Journal (Text)"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Load Orders",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Load Authority Constraints",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download orders_level3": {
+      "main": [
+        [
+          {
+            "node": "Parse Orders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download operational_constraints": {
+      "main": [
+        [
+          {
+            "node": "Parse Constraints",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load Orders": {
+      "main": [
+        [
+          {
+            "node": "Download orders_level3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load Authority Constraints": {
+      "main": [
+        [
+          {
+            "node": "Download operational_constraints",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Constraints": {
+      "main": [
+        [
+          {
+            "node": "Establish Authority-Aware Context",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Parse Orders": {
+      "main": [
+        [
+          {
+            "node": "Establish Authority-Aware Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Interpret Situation",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Establish Authority-Aware Context": {
+      "main": [
+        [
+          {
+            "node": "Interpret Situation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Competing Interpretations",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Interpret Situation": {
+      "main": [
+        [
+          {
+            "node": "Competing Interpretations",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Competing Interpretations": {
+      "main": [
+        [
+          {
+            "node": "Authority Gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Irreversible Risk Analysis",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Authority Gate": {
+      "main": [
+        [
+          {
+            "node": "Irreversible Risk Analysis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Irreversible Risk Analysis": {
+      "main": [
+        [
+          {
+            "node": "Posture Selector",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Posture Selector": {
+      "main": [
+        [
+          {
+            "node": "Decision Journal Builder",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Decision Journal Builder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Decision Journal Builder": {
+      "main": [
+        [
+          {
+            "node": "Export decision_journal as JSON file",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Format Decision Journal (Text)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Export decision_journal as text file": {
+      "main": [
+        []
+      ]
+    },
+    "Format Decision Journal (Text)": {
+      "main": [
+        [
+          {
+            "node": "Export decision_journal as text file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "7d5e0cea-1a02-467e-8083-8d4ce641836a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "8987e27ceac6e707d01e164a8cc3ada3f576bedd813b0506c1a66c37fc50dc45"
+  },
+  "id": "fg1BsTFaUpLX1iGt",
+  "tags": []
+}
