@@ -7,13 +7,13 @@ The agent processes high-impact orders under ambiguous intent, limited authority
 
 1. Import workflow/level3_judgment_agent.json into n8n.
 2. Place the input files in Google Drive (or local storage):
-- orders_level3.csv
-- operational_constraints.txt
+  - orders_level3.csv
+  - operational_constraints.txt
 3. Update file paths/credentials if required.
 4. Execute the workflow once.
 5. Outputs are generated per order:
-- decision_journal.json
-- decision_journal.txt
+  - decision_journal.json
+  - decision_journal.txt
 
  # What the Agent Does
 
@@ -26,10 +26,10 @@ The agent processes high-impact orders under ambiguous intent, limited authority
 
 # Generated Outputs
 
-1. decision_journal.json
+1. decision_journal.json :
 Structured decision record per order
 
-2. decision_journal.txt
+2. decision_journal.txt :
 Quiet internal memo capturing restrained judgment
 
 # Design Principle
