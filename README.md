@@ -5,7 +5,7 @@ The agent processes high-impact orders under ambiguous intent, limited authority
 
 # How to Run
 
-1. Import workflow/level3_judgment_agent.json into n8n.
+1. Import workflow/judgment_agent.json into n8n.
 2. Place the input files in Google Drive (or local storage):
   - orders_level3.csv
   - operational_constraints.txt
